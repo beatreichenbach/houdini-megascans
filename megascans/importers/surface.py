@@ -8,9 +8,11 @@ from . import base, common
 
 logger = logging.getLogger(__name__)
 
+MATERIAL_LIBRARY_NAME = 'megascans'
+
 
 class SurfaceImporter(base.Importer):
-    default_library_name = 'megascans'
+    default_library_name = MATERIAL_LIBRARY_NAME
 
     def import_data(
         self, data: dict, builder: ComponentBuilder, options: Options

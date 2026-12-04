@@ -14,6 +14,7 @@ from .qt_material_icons import MaterialIcon
 logger = logging.getLogger(__name__)
 
 DEFAULT_PORT = 13290
+CONNECTED_COLOR = '#98c379'
 
 
 class MegascansDialog(QtWidgets.QDialog):
@@ -138,7 +139,7 @@ class MegascansDialog(QtWidgets.QDialog):
 
         if self._connected:
             icon = MaterialIcon('check_circle')
-            color = QtGui.QColor('#98c379')
+            color = QtGui.QColor(CONNECTED_COLOR)
             pixmap = icon.pixmap(color=color)
             self.status_text_label.setText('Connected')
             self.status_icon_label.setPixmap(pixmap)

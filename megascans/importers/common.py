@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
 
 MEGASCANS_TO_METERS = 0.01
 PROXY_PERCENTAGE = 5
+LOCALIZE_DESTINATION = '$HIP/source'
 
 CHANNELS = {
     'albedo': ComponentType.BASE_COLOR,
@@ -121,7 +122,7 @@ def layout_nodes(nodes: Sequence[hou.Node], margin: hou.Vector2 | None = None) -
             node.move(offset)
 
 
-def localize_file(file: str, destination: str = '$HIP/source') -> str:
+def localize_file(file: str, destination: str = LOCALIZE_DESTINATION) -> str:
     """
     Localize the file to a destination.
     By default, localize into the directory containing the current scene file.
