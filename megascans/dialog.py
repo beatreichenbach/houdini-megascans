@@ -180,5 +180,5 @@ def show_dialog(port: int = DEFAULT_PORT) -> None:
     if dialog is None:
         import_manager = BuilderImportManager()
         dialog = MegascansDialog(import_manager=import_manager, port=port)
-        dialog.setParent(hou.qt.mainWindow(), QtCore.Qt.WindowType.Tool)
+        dialog.setParent(hou.qt.mainWindow(), QtCore.Qt.WindowType.Window)
     dialog.show()
