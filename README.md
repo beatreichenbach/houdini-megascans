@@ -38,7 +38,7 @@ Megascans is installed as a Houdini Package.
 
 | Directory    | Description                                                                                                              |
 |--------------|--------------------------------------------------------------------------------------------------------------------------|
-| `src/`       | Houdini package definition and plugin files. During the release action they get packaged in the `megascans.zip` archive. |
+| `houdini/`   | Houdini package definition and plugin files. During the release action they get packaged in the `megascans.zip` archive. |
 | `megascans/` | The source code for the Bridge server and USD import logic.                                                              |
 
 ### Localize qt-material-icons

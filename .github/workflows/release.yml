@@ -23,9 +23,9 @@ jobs:
       - name: Build ZIP file
         run: |
           mkdir -p dist
-          cp src/*.json dist/
+          cp houdini/*.json dist/
           mkdir -p dist/megascans
-          cp -r src/menu dist/megascans/
+          cp -r houdini/menu dist/megascans/
           mkdir -p dist/megascans/python
           python3.11 -m pip install . --target dist/megascans/python
           cd dist
