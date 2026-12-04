@@ -9,7 +9,7 @@ from . import base, common
 logger = logging.getLogger(__name__)
 
 
-class AssetImporter(base.Importer):
+class Asset3dImporter(base.Importer):
     def import_data(
         self, data: dict, builder: ComponentBuilder, options: Options
     ) -> None:

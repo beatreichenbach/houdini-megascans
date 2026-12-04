@@ -9,9 +9,7 @@ from component_builder import (
     KarmaComponentBuilder,
 )
 
-from ..importers import Importer
-from ..importers.asset3d import AssetImporter
-from ..importers.surface import SurfaceImporter
+from ..importers import Asset3dImporter, Importer, SurfaceImporter
 from .base import AssetType, ImportManager, Options, Renderer
 
 logger = logging.getLogger(__name__)
@@ -27,7 +25,7 @@ class BuilderImportManager(ImportManager):
         }
 
         self.importers: dict[AssetType, Importer] = {
-            AssetType.ASSET_3D: AssetImporter(),
+            AssetType.ASSET_3D: Asset3dImporter(),
             AssetType.SURFACE: SurfaceImporter(),
         }
 

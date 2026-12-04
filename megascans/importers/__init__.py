@@ -1,3 +1,5 @@
+from .asset3d import Asset3dImporter
 from .base import Importer
+from .surface import SurfaceImporter
 
-__all__ = ['Importer']
+__all__ = ['Asset3dImporter', 'Importer', 'SurfaceImporter']
