@@ -34,13 +34,20 @@ class BuilderImportManager(ImportManager):
     def handle_data(self, data: list[dict], options: Options) -> None:
         """Handle the data with the options."""
 
-        for item in data:
-            try:
-                with hou.undos.group('Import Asset'):
-                    self.import_data(item, options)
-            except Exception as e:
-                hou.undos.performUndo()
-                logger.error('Failed to import data.', exc_info=e)
+        try:
+            with hou.InterruptableOperation(
+                'Importing Megascans assets', open_interrupt_dialog=True
+            ) as operation:
+                for index, item in enumerate(data):
+                    operation.updateProgress(index / len(data))
+                    try:
+                        with hou.undos.group('Import Asset'):
+                            self.import_data(item, options)
+                    except Exception as e:
+                        hou.undos.performUndo()
+                        logger.error('Failed to import data.', exc_info=e)
+        except hou.OperationInterrupted:
+            logger.info('Import interrupted.')
 
     def import_data(self, data: dict, options: Options) -> None:
         """Import the data using one of the available Importers."""
