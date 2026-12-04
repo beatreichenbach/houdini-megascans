@@ -73,6 +73,7 @@ class MegascansDialog(QtWidgets.QDialog):
         assets_group.setLayout(assets_layout)
 
         self.proxy_check = QtWidgets.QCheckBox()
+        self.proxy_check.setChecked(True)
         assets_layout.addRow('Proxy', self.proxy_check)
 
         # Surfaces
