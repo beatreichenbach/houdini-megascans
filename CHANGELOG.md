@@ -2,6 +2,58 @@
 
 <!-- version list -->
 
+## v0.3.0 (2026-12-03)
+
+### Bug Fixes
+
+- Quote unsupported renderer in error message
+  ([`7c7f63f`](https://github.com/beatreichenbach/houdini-megascans/commit/7c7f63f4bb8d33aee3508c1db8e681031b03f55c))
+
+### Build System
+
+- Add py.typed and package metadata
+  ([`2572769`](https://github.com/beatreichenbach/houdini-megascans/commit/25727699557b3a7e4d5dd2f913e23797436bc535))
+
+- Rename src to houdini
+  ([`4e4ea79`](https://github.com/beatreichenbach/houdini-megascans/commit/4e4ea7925614a524c7eae6644c6ebfbef5df3f05))
+
+### Code Style
+
+- Add future annotations imports
+  ([`8610b65`](https://github.com/beatreichenbach/houdini-megascans/commit/8610b65918833a30d2689ff269fc8a04fca3e1f5))
+
+### Features
+
+- Add interruptable import operation
+  ([`daf8515`](https://github.com/beatreichenbach/houdini-megascans/commit/daf85157224325ace4393b2afbfd723d68b2e301))
+
+- Add proxy option for 3d assets
+  ([`c221f77`](https://github.com/beatreichenbach/houdini-megascans/commit/c221f7703dd0a0b5797aa2449fa34f971a0cb056))
+
+- Enable proxy by default
+  ([`c079cf7`](https://github.com/beatreichenbach/houdini-megascans/commit/c079cf72f825f6197f03d8a236aaeae23381861c))
+
+### Refactoring
+
+- Extract localize, library and color constants
+  ([`69d8536`](https://github.com/beatreichenbach/houdini-megascans/commit/69d85368c4ec566da6c7f9585b97352849c8ee25))
+
+- Merge gui entry point into dialog
+  ([`26d01e9`](https://github.com/beatreichenbach/houdini-megascans/commit/26d01e96da606465a10172d9ca01468b18644615))
+
+- Normalize socket payloads to lists
+  ([`b310dd7`](https://github.com/beatreichenbach/houdini-megascans/commit/b310dd7552a83168002e0caf72e993179e39f872))
+
+- Parent dialog as a window
+  ([`51267c2`](https://github.com/beatreichenbach/houdini-megascans/commit/51267c230bfbd90a64b098839b89857c3ab559c3))
+
+- Rename and re-export importers
+  ([`0dab176`](https://github.com/beatreichenbach/houdini-megascans/commit/0dab176110c3fdc79b193036cafe04eaf6536274))
+
+- Use layout_nodes for surface libraries
+  ([`a6e4d8e`](https://github.com/beatreichenbach/houdini-megascans/commit/a6e4d8e4781fa6e61ed4d64cba286c0c7770237d))
+
+
 ## v0.2.1 (2026-11-23)
 
 ### Bug Fixes
