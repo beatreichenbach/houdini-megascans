@@ -3,6 +3,10 @@ name = "houdini-megascans"
 version = "0.2.1"
 description = "A Quixel Bridge plugin for SideFX Houdini Solaris to import Megascans assets directly into the stage."
 readme = "README.md"
+license = "GPL-3.0-or-later"
+authors = [
+    { name = "Beat Reichenbach" },
+]
 requires-python = ">=3.11"
 dependencies = [
     "houdini-component-builder@git+https://github.com/beatreichenbach/houdini-component-builder@v0.3.1",
@@ -24,6 +28,9 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["megascans*"]
+
+[tool.setuptools.package-data]
+megascans = ["py.typed"]
 
 [tool.semantic_release]
 version_variables = ["megascans/__init__.py:__version__"]
