@@ -56,7 +56,7 @@ class BuilderImportManager(ImportManager):
 
         builder = self.builders.get(options.renderer)
         if builder is None:
-            logger.error(f'The renderer {options.renderer.value} is not supported.')
+            logger.error(f'The renderer {options.renderer.value!r} is not supported.')
             return
 
         localize = options.localize
