@@ -30,7 +30,7 @@ class SurfaceImporter(base.Importer):
             parent = lib
         else:
             lib = stage.createNode('materiallibrary', self.default_library_name)
-            lib.moveToGoodPosition()
+            common.layout_nodes([lib])
             parent = lib
         assert isinstance(parent, hou.LopNode)
 
