@@ -20,6 +20,7 @@ class AssetType(StrEnum):
 class Options:
     renderer: Renderer = Renderer.ARNOLD
     triplanar: bool = False
+    proxy: bool = False
     localize: bool = True
 
 

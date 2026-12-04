@@ -64,6 +64,16 @@ class MegascansDialog(QtWidgets.QDialog):
         self.localize_check.setChecked(True)
         general_layout.addRow('Localize Files', self.localize_check)
 
+        # 3D Assets
+        assets_group = QtWidgets.QGroupBox()
+        assets_group.setTitle('3D Asset')
+        layout.addWidget(assets_group)
+        assets_layout = QtWidgets.QFormLayout()
+        assets_group.setLayout(assets_layout)
+
+        self.proxy_check = QtWidgets.QCheckBox()
+        assets_layout.addRow('Proxy', self.proxy_check)
+
         # Surfaces
         surfaces_group = QtWidgets.QGroupBox()
         surfaces_group.setTitle('Surface')
@@ -145,6 +155,7 @@ class MegascansDialog(QtWidgets.QDialog):
         options = Options(
             renderer=renderer,
             triplanar=self.triplanar_check.isChecked(),
+            proxy=self.proxy_check.isChecked(),
             localize=self.localize_check.isChecked(),
         )
         self._import_manager.handle_data(data, options)

@@ -6,11 +6,18 @@ import shutil
 from collections.abc import Sequence
 
 import hou
-from component_builder import ComponentType, Geometry, Material, TextureMap
+from component_builder import (
+    ComponentType,
+    Geometry,
+    Material,
+    PolyReduceProxy,
+    TextureMap,
+)
 
 logger = logging.getLogger(__name__)
 
 MEGASCANS_TO_METERS = 0.01
+PROXY_PERCENTAGE = 5
 
 CHANNELS = {
     'albedo': ComponentType.BASE_COLOR,
@@ -53,7 +60,7 @@ def get_material(
     return Material(name=name, textures=textures, triplanar=triplanar)
 
 
-def get_geometry(data: dict, localize: bool = False) -> Geometry:
+def get_geometry(data: dict, localize: bool = False, proxy: bool = False) -> Geometry:
     """Return the Geometry options from a data dictionary."""
 
     mesh_list = data['meshList']
@@ -64,7 +71,8 @@ def get_geometry(data: dict, localize: bool = False) -> Geometry:
             path = localize_file(path)
     else:
         path = ''
-    return Geometry(path=path, scale=MEGASCANS_TO_METERS)
+    geometry_proxy = PolyReduceProxy(percentage=PROXY_PERCENTAGE) if proxy else None
+    return Geometry(path=path, scale=MEGASCANS_TO_METERS, proxy=geometry_proxy)
 
 
 def get_current_node() -> hou.Node | None:

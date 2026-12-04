@@ -21,7 +21,9 @@ class Asset3dImporter(base.Importer):
         asset_id = data['id']
         name = f'{hou.text.variableName(data["name"])}_{asset_id}'
 
-        geometry = common.get_geometry(data, localize=options.localize)
+        geometry = common.get_geometry(
+            data, localize=options.localize, proxy=options.proxy
+        )
         material = common.get_material(data, localize=options.localize)
         component = Component(
             name=name,
