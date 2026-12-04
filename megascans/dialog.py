@@ -3,9 +3,9 @@ from __future__ import annotations
 import logging
 
 try:
-    from PySide6 import QtGui, QtWidgets
+    from PySide6 import QtCore, QtGui, QtWidgets
 except ImportError:
-    from PySide2 import QtGui, QtWidgets
+    from PySide2 import QtCore, QtGui, QtWidgets
 
 from .json_socket import JSONTCPServer
 from .managers import ImportManager, Options, Renderer
@@ -148,3 +148,24 @@ class MegascansDialog(QtWidgets.QDialog):
             localize=self.localize_check.isChecked(),
         )
         self._import_manager.handle_data(data, options)
+
+
+dialog: MegascansDialog | None = None
+
+
+def show_dialog(port: int = DEFAULT_PORT) -> None:
+    """Show the Megascans dialog, creating it on first use."""
+
+    global dialog
+
+    import hou
+
+    from .logging_utils import configure_logging
+    from .managers.builder import BuilderImportManager
+
+    configure_logging()
+    if dialog is None:
+        import_manager = BuilderImportManager()
+        dialog = MegascansDialog(import_manager=import_manager, port=port)
+        dialog.setParent(hou.qt.mainWindow(), QtCore.Qt.WindowType.Tool)
+    dialog.show()

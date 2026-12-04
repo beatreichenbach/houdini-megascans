@@ -1,3 +1,3 @@
-from megascans import gui
+from megascans.dialog import show_dialog
 
-gui.show_dialog()
+show_dialog()
