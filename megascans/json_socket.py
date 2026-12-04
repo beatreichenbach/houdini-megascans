@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 
 class JSONTCPServer(QtNetwork.QTcpServer):
-    data_received = QtCore.Signal(object)
+    data_received = QtCore.Signal(list)
 
     def __init__(self, parent: QtCore.QObject | None = None) -> None:
         super().__init__(parent)
@@ -34,12 +34,17 @@ class JSONTCPServer(QtNetwork.QTcpServer):
         """Read the data sent to the socket."""
 
         data = sock.readAll().data()
-        # data = .decode('utf-8')
         try:
-            obj = json.loads(data)
-            self.data_received.emit(obj)
+            payload = json.loads(data)
         except json.JSONDecodeError as e:
             logger.error('Failed to decode the data.', exc_info=e)
+        else:
+            if isinstance(payload, dict):
+                payload = [payload]
+            if isinstance(payload, list):
+                self.data_received.emit(payload)
+            else:
+                logger.error(f'Unexpected payload type {type(payload).__name__!r}.')
 
         with suppress(RuntimeError):  # Already garbage collected
             sock.disconnectFromHost()

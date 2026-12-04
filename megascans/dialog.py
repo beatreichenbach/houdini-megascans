@@ -140,7 +140,7 @@ class MegascansDialog(QtWidgets.QDialog):
             self.status_icon_label.setPixmap(pixmap)
             self.connect_button.setText('Start Connection')
 
-    def _handle_data(self, data: list | dict) -> None:
+    def _handle_data(self, data: list[dict]) -> None:
         renderer = self.renderer_combo.currentData()
         options = Options(
             renderer=renderer,

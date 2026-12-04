@@ -29,14 +29,13 @@ class BuilderImportManager(ImportManager):
             AssetType.SURFACE: SurfaceImporter(),
         }
 
-    def handle_data(self, data: list | dict, options: Options) -> None:
+    def handle_data(self, data: list[dict], options: Options) -> None:
         """Handle the data with the options."""
 
-        data_list = data if isinstance(data, list) else [data]
-        for d in data_list:
+        for item in data:
             try:
                 with hou.undos.group('Import Asset'):
-                    self.import_data(d, options)
+                    self.import_data(item, options)
             except Exception as e:
                 hou.undos.performUndo()
                 logger.error('Failed to import data.', exc_info=e)

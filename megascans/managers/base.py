@@ -25,5 +25,5 @@ class Options:
 
 class ImportManager(ABC):
     @abstractmethod
-    def handle_data(self, data: list | dict, options: Options) -> None:
+    def handle_data(self, data: list[dict], options: Options) -> None:
         """Handle the data with the options."""
